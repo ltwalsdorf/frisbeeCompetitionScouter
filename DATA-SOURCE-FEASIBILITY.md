@@ -18,3 +18,7 @@ python snapshot_import.py /path/to/authorized-snapshot.json --team Nebraska
 ```
 
 Next: establish a permitted, reliable live or recurring data source, verify results directly against USAU, and resolve stable team identity before building the website. No polling is enabled.
+
+## Alternative: Apache-licensed usau-scraper
+
+Tested the published `usau-scraper 0.2.0` package in an isolated Python 3.12 environment on December 27. Installation succeeded, including dependencies. The release exports team functions, but its tournament-pool function is an empty stub, even though the later GitHub main branch implements tournament pool and bracket parsing. A bounded invocation of the published team-schedule function for Nebraska/Cornfed returned HTTP 503 from USAU's team rankings page before it could retrieve a team. No data was recovered and no request was retried or routed around the failure. The 503 does not prove the parser is incompatible; the live retrieval is simply unverified. The package currently performs worse than the three retrievable historical snapshots, but could be retested if normal USAU access becomes available. No dependency was adopted.
